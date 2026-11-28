@@ -22,6 +22,8 @@ import {
 } from "@/storage/statelibrary";
 import ImportBookmarksDialog from "@/components/chromeImportPanel";
 import QrModalUi from "@/components/contextMenu/featuresUI/qrGenModal";
+import { setSessionInfo } from "@/util/set-session-info";
+import { trackEvent } from "@/service/analytics";
 
 function MainPage() {
   const auth = useAuth();
@@ -108,6 +110,16 @@ function MainPage() {
     }
     return () => stopSync();
   }, [auth.user, isPro]);
+
+  // --- LIFECYCLE 3: Analytics ---
+  useEffect(() => {
+    const init = async () => {
+      await setSessionInfo();
+      trackEvent("app_open");
+    };
+
+    init();
+  }, []);
 
   return (
     <div className="relative w-full h-full antialiased selection:bg-indigo-500/30">

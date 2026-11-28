@@ -21,7 +21,13 @@ export function FeaturesRow({
         <div className="ds-setting-label">{label}</div>
         <div className="ds-setting-desc">{desc}</div>
       </div>
-      <button className="btn btn--outline btn--sm" onClick={onClick}>
+      <button
+        className="btn btn--outline btn--sm"
+        onClick={() => {
+          console.log("FEATURES ROW CLICK");
+          onClick();
+        }}
+      >
         <Icon size={13} />
         {btnTitle}
       </button>

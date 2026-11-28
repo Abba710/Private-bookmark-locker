@@ -23,6 +23,7 @@ import {
 import { handleCheckPremium } from "@/util/premiumCheck";
 
 export default function DataTools() {
+  console.log("DataTools rendered");
   const WELCOME_URL = import.meta.env.DEV
     ? "chrome-extension://mnfekpehiijgccmpgcmecpefpofeaogj/index.html/#/welcome"
     : "chrome-extension://fagjclghcmnfinjdkdnkejodfjgkpljd/index.html#/welcome";
@@ -38,7 +39,8 @@ export default function DataTools() {
       desc: chrome.i18n.getMessage("app_import_modal_desc"),
       btnTitle: chrome.i18n.getMessage("app_import_modal_btn"),
       onClick: () => {
-        if (!handleCheckPremium()) return;
+        console.log("click import");
+        if (!handleCheckPremium("open_import")) return;
         setShowImport(true);
       },
     },
@@ -48,7 +50,7 @@ export default function DataTools() {
       desc: chrome.i18n.getMessage("app_modal_export_desc"),
       btnTitle: chrome.i18n.getMessage("app_modal_export_btn"),
       onClick: () => {
-        if (!handleCheckPremium()) return;
+        if (!handleCheckPremium("open_export")) return;
         setShowExport(true);
       },
     },
@@ -72,7 +74,7 @@ export default function DataTools() {
       Icon: Save,
       label: chrome.i18n.getMessage("app_options_save_open"),
       onClick: () => {
-        if (!handleCheckPremium()) return;
+        if (!handleCheckPremium("open_save_session")) return;
         saveAllOpenTabs();
       },
       desc: chrome.i18n.getMessage("app_options_save_open_desc"),

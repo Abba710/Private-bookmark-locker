@@ -1,8 +1,9 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 import { supabase } from "@/service/supabase";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 import type { User } from "@/types/types";
-
+import { useUserStore } from "@/storage/statelibrary";
+import { trackEvent } from "@/service/analytics";
 interface ChromeManifest {
   oauth2?: {
     client_id: string;
@@ -11,8 +12,10 @@ interface ChromeManifest {
 }
 
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const user = useUserStore((state) => state.user);
+  const setUser = useUserStore((state) => state.setUser);
+  const loading = useUserStore((state) => state.loading);
+  const setLoading = useUserStore((state) => state.setLoading);
 
   const mapUser = (u: SupabaseUser): User => ({
     id: u.id,
@@ -88,12 +91,14 @@ export function useAuth() {
         console.log("Supabase signInWithIdToken response", { data });
 
         if (error) {
+          trackEvent("login_error");
           console.error("Supabase auth error", error);
           return;
         }
 
         if (data.session?.user) {
           setUser(mapUser(data.session.user));
+          trackEvent("login_success");
           console.log(data);
         }
       },
@@ -101,6 +106,7 @@ export function useAuth() {
   }, []);
 
   const logout = useCallback(async () => {
+    trackEvent("logout");
     await supabase.auth.signOut();
     setUser(null);
   }, []);

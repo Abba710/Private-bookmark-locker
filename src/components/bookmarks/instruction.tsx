@@ -1,3 +1,4 @@
+import { trackEvent } from "@/service/analytics";
 import { Bookmark, CircleQuestionMark } from "lucide-react";
 
 interface InstructionsProps {
@@ -5,6 +6,10 @@ interface InstructionsProps {
 }
 
 function Instructions({ isIncognito }: InstructionsProps) {
+  const WELCOME_URL = import.meta.env.DEV
+    ? "chrome-extension://mnfekpehiijgccmpgcmecpefpofeaogj/index.html/#/welcome"
+    : "chrome-extension://fagjclghcmnfinjdkdnkejodfjgkpljd/index.html#/welcome";
+
   return (
     <div className="ds-card !rounded-none" style={{ width: "100%" }}>
       <div className="ds-empty">
@@ -19,6 +24,10 @@ function Instructions({ isIncognito }: InstructionsProps) {
         </p>
         <button
           className="btn btn--primary"
+          onClick={() => {
+            trackEvent("open_faq");
+            chrome.tabs.create({ url: WELCOME_URL });
+          }}
           style={{ marginTop: "var(--ds-sp-2)" }}
         >
           <CircleQuestionMark size={14} />{" "}

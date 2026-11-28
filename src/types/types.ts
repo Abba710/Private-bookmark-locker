@@ -96,3 +96,34 @@ export interface useFloatWidgetStoreProps {
   hidden: boolean;
   setHidden: (hidden: boolean) => void;
 }
+
+export interface useUserStoreProps {
+  user: User | null;
+  setUser: (user: User | null) => void;
+  loading: boolean;
+  setLoading: (loading: boolean) => void;
+}
+
+// analytics
+export interface payloadTypes {
+  events: eventTypes[];
+  user_id?: string | undefined;
+  client_id: string;
+}
+
+export interface eventTypes {
+  name: string;
+  params: {
+    session_id: string;
+    session_number: string;
+    app_version: string;
+    days_since_install: string;
+    user_type: string;
+    timestamp_micros: string;
+  };
+}
+export interface useAnalyticsEventsStoreProps {
+  events: eventTypes[];
+  setEvents: (event: eventTypes) => void;
+  clearEvents: () => void;
+}

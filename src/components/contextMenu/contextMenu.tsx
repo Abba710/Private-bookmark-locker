@@ -42,7 +42,7 @@ export function ContextMenu({ bookmark, position, onClose }: ContextMenuProps) {
       label: chrome.i18n.getMessage("app_context_qr_code"),
       icon: <QrCode className="w-3.5 h-3.5" />,
       action: () => {
-        if (!handleCheckPremium()) return;
+        if (!handleCheckPremium("generate_qr")) return;
 
         setQrModalOpen(true);
         setSelectedBookmark(bookmark);
@@ -52,7 +52,7 @@ export function ContextMenu({ bookmark, position, onClose }: ContextMenuProps) {
       label: chrome.i18n.getMessage("app_context_download_pdf"),
       icon: <FileDown className="w-3.5 h-3.5" />,
       action: async () => {
-        if (!handleCheckPremium()) return;
+        if (!handleCheckPremium("export_to_pdf")) return;
 
         if (bookmark.url) exportToPDF(bookmark.url);
       },
@@ -61,7 +61,7 @@ export function ContextMenu({ bookmark, position, onClose }: ContextMenuProps) {
       label: chrome.i18n.getMessage("app_context_ai_summary"),
       icon: <Sparkles className="w-3.5 h-3.5 text-indigo-400" />,
       action: () => {
-        if (!handleCheckPremium()) return;
+        if (!handleCheckPremium("ai_summary")) return;
 
         window.open(
           `https://chat.openai.com/?q=Summary%20` + bookmark.url,

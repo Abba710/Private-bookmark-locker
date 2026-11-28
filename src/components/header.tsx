@@ -1,6 +1,7 @@
 import { LogIn, LogOut, Crown, Settings, Maximize2 } from "lucide-react";
 import type { User } from "@/types/types";
 import { useNavigate } from "react-router-dom";
+import { trackEvent } from "@/service/analytics";
 
 interface UserHeaderProps {
   userData: User | null;
@@ -69,6 +70,7 @@ export default function UserHeader({
             <button
               title={chrome.i18n.getMessage("app_open_fullscreen")}
               onClick={() => {
+                trackEvent("open_full_screan");
                 chrome.tabs.create({
                   url: chrome.runtime.getURL("index.html"),
                 });
@@ -79,7 +81,9 @@ export default function UserHeader({
             </button>
 
             <button
-              onClick={() => navigate("/settings")}
+              onClick={() => {
+                (trackEvent("open_settings_page"), navigate("/settings"));
+              }}
               className="btn-icon btn-icon--outline"
             >
               <Settings className="h-4 w-4" />

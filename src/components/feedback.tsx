@@ -1,3 +1,4 @@
+import { trackEvent } from "@/service/analytics";
 import { useFeedbackStore } from "@/storage/statelibrary";
 import { X, Star, MessageSquareHeart, ExternalLink } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -15,6 +16,7 @@ export default function Feedback() {
   if (!showFeedback) return null;
 
   const handleLeaveFeedback = () => {
+    trackEvent("give_feedback_pressed");
     chrome.storage.local.set({ feedbackGiven: true });
     setShowFeedback(false);
     chrome.tabs.create({
@@ -32,7 +34,9 @@ export default function Feedback() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="absolute inset-0"
-            onClick={() => setShowFeedback(false)}
+            onClick={() => {
+              (trackEvent("give_feedback_cancel"), setShowFeedback(false));
+            }}
           />
 
           <motion.div
@@ -46,7 +50,9 @@ export default function Feedback() {
 
             <div className="ds-login-card relative">
               <button
-                onClick={() => setShowFeedback(false)}
+                onClick={() => {
+                  (trackEvent("give_feedback_cancel"), setShowFeedback(false));
+                }}
                 className="absolute top-6 cursor-pointer right-6 p-2 text-zinc-500 hover:text-white hover:bg-white/5 rounded-full transition-colors"
                 aria-label={chrome.i18n.getMessage("app_feedback_button_later")}
               >
@@ -93,7 +99,9 @@ export default function Feedback() {
               </button>
 
               <p
-                onClick={() => setShowFeedback(false)}
+                onClick={() => {
+                  (trackEvent("give_feedback_cancel"), setShowFeedback(false));
+                }}
                 className="ds-text-tertiary text-center cursor-pointer hover:text-white transition-colors mt-2"
               >
                 {chrome.i18n.getMessage("app_feedback_button_later")}

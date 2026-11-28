@@ -21,6 +21,7 @@ import Community from "@/components/settings/community/community";
 import ManageSubscriptionButton from "@/components/settings/Subscribe/manageSubscribe";
 import GetProButton from "@/components/settings/Subscribe/getPro";
 import { usePremiumModalStore } from "@/storage/statelibrary";
+import { trackEvent } from "@/service/analytics";
 
 export const SETTINGS_STORAGE_KEY = "rowSettings";
 
@@ -41,7 +42,8 @@ export default function SettingsPage() {
 
   useEffect(() => {
     chrome.storage.sync.get(SETTINGS_STORAGE_KEY, (res) => {
-      const initial = res[SETTINGS_STORAGE_KEY] ?? DEFAULT_SETTINGS;
+      const initial =
+        (res[SETTINGS_STORAGE_KEY] as ControlsSettings) ?? DEFAULT_SETTINGS;
       setSaved(initial);
       setLive(initial); // preview starts in sync with what's persisted
       setLoaded(true);
@@ -111,7 +113,12 @@ export default function SettingsPage() {
               {isPro ? (
                 <ManageSubscriptionButton />
               ) : (
-                <GetProButton onClick={() => setPremiumModalOpen(true)} />
+                <GetProButton
+                  onClick={() => {
+                    (trackEvent("open_premium_modal_from_settings"),
+                      setPremiumModalOpen(true));
+                  }}
+                />
               )}
             </div>
           )}

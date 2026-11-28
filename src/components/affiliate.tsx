@@ -1,5 +1,6 @@
 import { useState, useEffect } from "preact/hooks";
 import { X, HandCoins } from "lucide-react";
+import { trackEvent } from "@/service/analytics";
 
 export default function Affiliate() {
   const AFFILIATE_KEY = "AFFILIATE";
@@ -20,7 +21,7 @@ export default function Affiliate() {
           return;
         }
 
-        setVisible(value);
+        setVisible(Boolean(value));
       });
     }, 1500);
 
@@ -28,6 +29,7 @@ export default function Affiliate() {
   }, []);
 
   const closeBanner = (e: MouseEvent) => {
+    trackEvent("close_affiliate_banner");
     e.stopPropagation();
 
     chrome.storage.local.set({
@@ -38,6 +40,7 @@ export default function Affiliate() {
   };
 
   const openAffiliate = () => {
+    trackEvent("open_aff");
     chrome.tabs.create({
       url: "https://abba4game.lemonsqueezy.com/affiliates?utm_source=aff_flow",
     });

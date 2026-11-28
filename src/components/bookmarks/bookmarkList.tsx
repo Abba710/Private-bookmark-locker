@@ -30,7 +30,9 @@ function BookmarkList() {
 
   useEffect(() => {
     chrome.storage.sync.get(SETTINGS_STORAGE_KEY, (res) => {
-      setLive(res[SETTINGS_STORAGE_KEY] ?? DEFAULT_SETTINGS);
+      const settings = res[SETTINGS_STORAGE_KEY] as
+        ControlsSettings | undefined;
+      setLive(settings ?? DEFAULT_SETTINGS);
     });
   }, []);
 

@@ -1,17 +1,19 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import {
-  type Bookmark,
-  type BookmarkStore,
-  type SwitchStore,
-  type LockOverlayStore,
-  type FeedbackStore,
-  type supportDialogProps,
-  type notificationDialogProps,
-  type usePremiumModalStoreProps,
-  type SubscribeState,
-  type promoteProps,
-  type useFloatWidgetStoreProps,
+import type {
+  Bookmark,
+  BookmarkStore,
+  SwitchStore,
+  LockOverlayStore,
+  FeedbackStore,
+  supportDialogProps,
+  notificationDialogProps,
+  usePremiumModalStoreProps,
+  SubscribeState,
+  promoteProps,
+  useFloatWidgetStoreProps,
+  useUserStoreProps,
+  useAnalyticsEventsStoreProps,
 } from "@/types/types";
 import { supabase } from "@/service/supabase";
 
@@ -132,3 +134,28 @@ export const useFloatWidgetStore = create<useFloatWidgetStoreProps>((set) => ({
   hidden: true,
   setHidden: (hidden) => set({ hidden }),
 }));
+
+export const useUserStore = create<useUserStoreProps>()((set) => ({
+  user: null,
+  setUser: (user) => set({ user }),
+  loading: true,
+  setLoading: (loading) => set({ loading }),
+}));
+
+export const useAnalyticsEventsStore = create<useAnalyticsEventsStoreProps>()(
+  persist(
+    (set) => ({
+      events: [],
+
+      setEvents: (event) =>
+        set((state) => ({
+          events: [...state.events, event],
+        })),
+      clearEvents: () =>
+        set(() => ({
+          events: [],
+        })),
+    }),
+    { name: "analytics-events" },
+  ),
+);

@@ -6,6 +6,7 @@ import {
 import { setSessionStatus } from "@/features/lock/lockservice";
 import { useSwitchStore, useLockOverlayStore } from "@/storage/statelibrary";
 import { SyncStatus } from "@/components/syncStatus";
+import { trackEvent } from "@/service/analytics";
 
 interface ControlPanelProps {
   canCreateFolder: boolean;
@@ -24,9 +25,11 @@ function ControlPanel({
 
   function handleCreateFolder() {
     if (!canCreateFolder) {
+      trackEvent("create_folder_limit");
       openPremiumModal(true);
       return;
     }
+    trackEvent("create_folder_click");
     createBookmarkFolder();
   }
 

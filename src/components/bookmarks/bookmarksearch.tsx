@@ -2,6 +2,7 @@ import type { FunctionalComponent } from "preact";
 import { SearchInput } from "@/components/bookmarks/search/searchinput";
 import { SearchResults } from "@/components/bookmarks/search/searchResult";
 import { useBookmarkSearch } from "@/hooks/useBookmarkSearch";
+import { trackEvent } from "@/service/analytics";
 
 interface BookmarkSearchProps {
   placeholder?: string;
@@ -19,6 +20,7 @@ export const BookmarkSearch: FunctionalComponent<BookmarkSearchProps> = ({
   } = useBookmarkSearch();
 
   const handleResultClick = (bookmark: any) => {
+    trackEvent("used_search");
     // Handle bookmark selection
     chrome.windows.getCurrent((window) => {
       if (window.incognito === bookmark.incognito) {

@@ -8,6 +8,7 @@ import {
 } from "@/storage/statelibrary";
 import { TombstoneService } from "@/service/sync/tombstone";
 import { supabase } from "@/service/supabase";
+import { trackEvent } from "@/service/analytics";
 
 export function withTimestamp(b: Bookmark): Bookmark {
   return { ...b, updatedAt: Date.now() };
@@ -36,6 +37,7 @@ export function saveCurrentPage() {
       });
     }
   });
+  trackEvent("save_bookmark");
 }
 
 export function loadBookmarks(): Promise<Bookmark[]> {
@@ -87,6 +89,7 @@ export async function deleteBookmarks(bookmarks: Bookmark[], id?: string) {
   chrome.storage.local.set({ bookmarks: updated }, () => {
     useBookmarkStore.getState().setBookmarks(updated);
   });
+  trackEvent("remove_bookmark");
 }
 
 function updateTitleById(
@@ -118,6 +121,8 @@ export function editBookmarkTitle(
   chrome.storage.local.set({ bookmarks: updated }, () => {
     useBookmarkStore.getState().setBookmarks(updated);
   });
+
+  trackEvent("rename_bookmark");
 }
 
 function createFolder(title: string, children: Bookmark[] = []): Bookmark {
@@ -148,6 +153,7 @@ export function createBookmarkFolder() {
   if (folderName === null) return;
 
   addFolderToBookmarks(createFolder(folderName || ""));
+  trackEvent("create_folder");
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -157,6 +163,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       usePremiumModalStore.getState().setPremiumModalOpen;
     if (!isPro) {
       openPremiumModal(true);
+      trackEvent("open_pro_modal_from_panick");
       sendResponse({ reply: isPro });
     }
   }
@@ -169,6 +176,7 @@ chrome.runtime.onMessage.addListener((message) => {
 });
 
 export function getChromeBookmarks() {
+  trackEvent("collect_chrome_bookmarks");
   const bookmarks = useBookmarkStore.getState().bookmarks;
   chrome.runtime.sendMessage({ action: "collect_bookmarks" }, (response) => {
     if (response?.data) {
@@ -183,6 +191,7 @@ export function getChromeBookmarks() {
 }
 
 export function saveAllOpenTabs() {
+  trackEvent("save_session");
   const now = new Date();
   const day = String(now.getDate()).padStart(2, "0");
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -201,6 +210,7 @@ export function saveAllOpenTabs() {
 
 function feedbackCall() {
   console.log("feedbackCall");
+  trackEvent("show_feedback_modal");
   const { setShowFeedback } = useFeedbackStore.getState();
   chrome.storage.local.get(["feedbackGiven"], (result) => {
     const feedbackGiven = Boolean(result.feedbackGiven);

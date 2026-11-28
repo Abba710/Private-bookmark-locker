@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BuyButton } from "@/components/premium/buyButton";
+import { trackEvent } from "@/service/analytics";
 
 interface UpgradeToProModalProps {
   upgrade: () => Promise<void> | void;
@@ -142,7 +143,9 @@ export default function UpgradeToProModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="absolute inset-0"
-            onClick={() => setPremiumModalOpen(false)}
+            onClick={() => {
+              (trackEvent("close_premium_modal"), setPremiumModalOpen(false));
+            }}
           />
 
           <motion.div
@@ -156,7 +159,10 @@ export default function UpgradeToProModal({
 
             <div className="ds-login-card relative max-h-[95vh] overflow-y-auto custom-scrollbar">
               <button
-                onClick={() => setPremiumModalOpen(false)}
+                onClick={() => {
+                  (trackEvent("close_premium_modal"),
+                    setPremiumModalOpen(false));
+                }}
                 className="absolute top-6 cursor-pointer right-6 p-2 text-zinc-500 hover:text-white hover:bg-white/5 rounded-full transition-colors"
                 aria-label={chrome.i18n.getMessage("app_premium_btn_no_thanks")}
               >
@@ -220,7 +226,9 @@ export default function UpgradeToProModal({
                 {!hasClickedBuy ? (
                   <BuyButton
                     className="btn btn--primary"
-                    onBuyClick={handleBuySuccess}
+                    onBuyClick={() => {
+                      (trackEvent("close_premium_modal"), handleBuySuccess);
+                    }}
                     logIn={logIn}
                     checkSubscription={handleCheckAndUpgrade}
                   >
@@ -263,7 +271,10 @@ export default function UpgradeToProModal({
                 )}
 
                 <p
-                  onClick={() => setPremiumModalOpen(false)}
+                  onClick={() => {
+                    (trackEvent("close_premium_modal"),
+                      setPremiumModalOpen(false));
+                  }}
                   className="ds-text-tertiary text-center cursor-pointer hover:text-white transition-colors"
                 >
                   {hasClickedBuy

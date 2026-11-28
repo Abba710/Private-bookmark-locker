@@ -1,30 +1,44 @@
+import { trackEvent } from "@/service/analytics.ts";
+console.log("BACKGROUND STARTED");
+
 const WELCOME_URL = import.meta.env.DEV
   ? "chrome-extension://mnfekpehiijgccmpgcmecpefpofeaogj/index.html/#/welcome"
   : "chrome-extension://fagjclghcmnfinjdkdnkejodfjgkpljd/index.html#/welcome";
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === "install") {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const tab = tabs[0];
-      if (!tab) return;
+    const client_id = crypto.randomUUID();
 
-      const url = tab.url;
-      const params = new URLSearchParams(new URL(url).search);
-      const partnerId = params.get("aff");
+    await chrome.storage.local.set({
+      installed_at: Date.now(),
+      client_id,
+      showImportChromeBookmarks: true,
+    });
 
-      if (partnerId) {
-        chrome.storage.local.set({ "partner-id": partnerId });
-        console.log("Partner ID:", partnerId);
+    chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
+      const url = tabs[0]?.url;
+      if (!url) return;
+
+      try {
+        const partnerId = new URL(url).searchParams.get("aff");
+
+        if (partnerId) {
+          await chrome.storage.local.set({ "partner-id": partnerId });
+        }
+      } catch {
+        // Invalid URL
       }
     });
+
     chrome.tabs.create({ url: WELCOME_URL });
-    await chrome.storage.local.set({ showImportChromeBookmarks: true });
   } else if (details.reason === "update") {
-    // Set a flag to show update notification
     await chrome.storage.local.set({ showUpdateNotification: true });
   }
 
-  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  await chrome.sidePanel.setPanelBehavior({
+    openPanelOnActionClick: true,
+  });
+
   console.log("Extension installed");
 });
 
