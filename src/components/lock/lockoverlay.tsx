@@ -151,7 +151,7 @@ export default function LockOverlay() {
               <p className="ds-text-tertiary px-2">
                 {chrome.i18n.getMessage("app_lock_legal_agreement")}{" "}
                 <a
-                  href="https://abbablog.me/projects/locker/terms/"
+                  href="https://blog.hexe.one/projects/locker/terms/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ds-link--accent"
@@ -160,7 +160,7 @@ export default function LockOverlay() {
                 </a>{" "}
                 {chrome.i18n.getMessage("app_lock_and")}{" "}
                 <a
-                  href="https://abbablog.me/projects/locker/privacy/"
+                  href="https://blog.hexe.one/projects/locker/privacy/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ds-link--accent"
