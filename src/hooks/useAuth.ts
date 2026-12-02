@@ -3,7 +3,7 @@ import { supabase } from "@/service/supabase";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 import type { User } from "@/types/types";
 import { useUserStore } from "@/storage/statelibrary";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 interface ChromeManifest {
   oauth2?: {
     client_id: string;

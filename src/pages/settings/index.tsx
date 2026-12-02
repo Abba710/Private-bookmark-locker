@@ -21,7 +21,7 @@ import Community from "@/components/settings/community/community";
 import ManageSubscriptionButton from "@/components/settings/Subscribe/manageSubscribe";
 import GetProButton from "@/components/settings/Subscribe/getPro";
 import { usePremiumModalStore } from "@/storage/statelibrary";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 export const SETTINGS_STORAGE_KEY = "rowSettings";
 

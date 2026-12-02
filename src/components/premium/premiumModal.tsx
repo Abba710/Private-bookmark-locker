@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BuyButton } from "@/components/premium/buyButton";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 interface UpgradeToProModalProps {
   upgrade: () => Promise<void> | void;

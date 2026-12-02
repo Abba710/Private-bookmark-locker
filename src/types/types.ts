@@ -107,23 +107,26 @@ export interface useUserStoreProps {
 // analytics
 export interface payloadTypes {
   events: eventTypes[];
-  user_id?: string | undefined;
   client_id: string;
+  user_properties: {
+    loggedin: { value: string };
+    user_type: { value: string };
+  };
 }
 
 export interface eventTypes {
   name: string;
   params: {
-    session_id: string;
+    session_id: number;
     session_number: string;
+    engagement_time_msec: number;
     app_version: string;
     days_since_install: string;
-    user_type: string;
-    timestamp_micros: string;
   };
+  timestamp_micros: number;
 }
 export interface useAnalyticsEventsStoreProps {
   events: eventTypes[];
   setEvents: (event: eventTypes) => void;
-  clearEvents: () => void;
+  clearEvents: (count: number) => void;
 }

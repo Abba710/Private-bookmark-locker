@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 import type {
   Bookmark,
   BookmarkStore,
@@ -16,6 +16,11 @@ import type {
   useAnalyticsEventsStoreProps,
 } from "@/types/types";
 import { supabase } from "@/service/supabase";
+import { chromeJSONStorage } from "@/lib/chrome-storage";
+
+const ANALYTICS_STORE_KEY = "analytics-events";
+const USER_STORE_KEY = "user";
+const SUBSCRIBE_STORE_KEY = "subscription-storage";
 
 export const useBookmarkStore = create<BookmarkStore>((set) => ({
   bookmarks: [],
@@ -118,8 +123,8 @@ export const useSubscribePlanStore = create<SubscribeState>()(
       },
     }),
     {
-      name: "subscription-storage", // Key in localStorage
-      storage: createJSONStorage(() => localStorage),
+      name: SUBSCRIBE_STORE_KEY, // Key in localStorage
+      storage: chromeJSONStorage,
 
       /**
        * Persist ONLY 'isPro'.
@@ -135,12 +140,20 @@ export const useFloatWidgetStore = create<useFloatWidgetStoreProps>((set) => ({
   setHidden: (hidden) => set({ hidden }),
 }));
 
-export const useUserStore = create<useUserStoreProps>()((set) => ({
-  user: null,
-  setUser: (user) => set({ user }),
-  loading: true,
-  setLoading: (loading) => set({ loading }),
-}));
+export const useUserStore = create<useUserStoreProps>()(
+  persist(
+    (set) => ({
+      user: null,
+      setUser: (user) => set({ user }),
+      loading: true,
+      setLoading: (loading) => set({ loading }),
+    }),
+    {
+      name: USER_STORE_KEY,
+      storage: chromeJSONStorage,
+    },
+  ),
+);
 
 export const useAnalyticsEventsStore = create<useAnalyticsEventsStoreProps>()(
   persist(
@@ -151,11 +164,21 @@ export const useAnalyticsEventsStore = create<useAnalyticsEventsStoreProps>()(
         set((state) => ({
           events: [...state.events, event],
         })),
-      clearEvents: () =>
-        set(() => ({
-          events: [],
+      clearEvents: (count) =>
+        set((state) => ({
+          events: state.events.slice(count),
         })),
     }),
-    { name: "analytics-events" },
+    { name: ANALYTICS_STORE_KEY, storage: chromeJSONStorage },
   ),
 );
+
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== "local" || !changes[USER_STORE_KEY]) return;
+  await useUserStore.persist.rehydrate();
+});
+
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== "local" || !changes[SUBSCRIBE_STORE_KEY]) return;
+  await useSubscribePlanStore.persist.rehydrate();
+});

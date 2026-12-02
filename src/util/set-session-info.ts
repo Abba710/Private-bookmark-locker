@@ -1,5 +1,5 @@
 export async function setSessionInfo() {
-  const session_id = crypto.randomUUID();
+  const session_id = Date.now() + Math.random();
 
   const { session_number = 0 } =
     await chrome.storage.local.get("session_number");

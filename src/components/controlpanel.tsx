@@ -6,7 +6,7 @@ import {
 import { setSessionStatus } from "@/features/lock/lockservice";
 import { useSwitchStore, useLockOverlayStore } from "@/storage/statelibrary";
 import { SyncStatus } from "@/components/syncStatus";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 interface ControlPanelProps {
   canCreateFolder: boolean;

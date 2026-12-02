@@ -1,6 +1,16 @@
+// @ts-nocheck
+import { ensureAlarm } from "@/util/checkAlarm";
+import { MESSAGE_TYPE } from "./service/analytics/analytics";
+import { addEvent } from "./service/analytics/background-analytics";
 const WELCOME_URL = import.meta.env.DEV
   ? "chrome-extension://mnfekpehiijgccmpgcmecpefpofeaogj/index.html/#/welcome"
   : "chrome-extension://fagjclghcmnfinjdkdnkejodfjgkpljd/index.html#/welcome";
+
+chrome.runtime.onMessage.addListener((message, sendResonse) => {
+  if (message.type === MESSAGE_TYPE) {
+    addEvent(message.name, message.timestamp_micros);
+  }
+});
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === "install") {
@@ -30,6 +40,10 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     chrome.tabs.create({ url: WELCOME_URL });
   } else if (details.reason === "update") {
     await chrome.storage.local.set({ showUpdateNotification: true });
+    const { installed_at } = await chrome.storage.local.get("installed_at");
+    if (installed_at === false) {
+      await chrome.storage.local.set({ installed_at: Date.now() });
+    }
   }
 
   await chrome.sidePanel.setPanelBehavior({
@@ -41,7 +55,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
 chrome.runtime.setUninstallURL("https://forms.gle/XpMKk9XjGLPMhhri8");
 
-function getActiveTabs(callback) {
+function getActiveTabs(callback: (formatted: unknown) => void) {
   chrome.tabs.query({ currentWindow: true }, (tabs) => {
     const formatted = tabs.map((tab) => ({
       id: crypto.randomUUID(),
@@ -182,3 +196,5 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 });
+
+void ensureAlarm();

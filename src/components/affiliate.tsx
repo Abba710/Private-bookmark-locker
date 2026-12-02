@@ -1,6 +1,6 @@
 import { useState, useEffect } from "preact/hooks";
 import { X, HandCoins } from "lucide-react";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 export default function Affiliate() {
   const AFFILIATE_KEY = "AFFILIATE";

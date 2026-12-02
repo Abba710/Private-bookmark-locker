@@ -1,4 +1,4 @@
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 import { Bookmark, CircleQuestionMark } from "lucide-react";
 
 interface InstructionsProps {

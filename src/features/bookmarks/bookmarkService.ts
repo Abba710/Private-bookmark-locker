@@ -8,7 +8,7 @@ import {
 } from "@/storage/statelibrary";
 import { TombstoneService } from "@/service/sync/tombstone";
 import { supabase } from "@/service/supabase";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 export function withTimestamp(b: Bookmark): Bookmark {
   return { ...b, updatedAt: Date.now() };

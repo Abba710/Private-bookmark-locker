@@ -23,7 +23,7 @@ import {
 import ImportBookmarksDialog from "@/components/chromeImportPanel";
 import QrModalUi from "@/components/contextMenu/featuresUI/qrGenModal";
 import { setSessionInfo } from "@/util/set-session-info";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 function MainPage() {
   const auth = useAuth();

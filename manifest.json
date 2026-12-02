@@ -13,11 +13,12 @@
     "identity",
     "tabGroups",
     "scripting",
-    "debugger"
+    "debugger",
+    "alarms"
   ],
 
   "background": {
-    "service_worker": "src/background.js",
+    "service_worker": "src/background.ts",
     "type": "module"
   },
 

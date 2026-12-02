@@ -1,7 +1,7 @@
 import { LogIn, LogOut, Crown, Settings, Maximize2 } from "lucide-react";
 import type { User } from "@/types/types";
 import { useNavigate } from "react-router-dom";
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 
 interface UserHeaderProps {
   userData: User | null;

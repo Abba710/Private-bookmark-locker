@@ -1,4 +1,4 @@
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 import { useFeedbackStore } from "@/storage/statelibrary";
 import { X, Star, MessageSquareHeart, ExternalLink } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";

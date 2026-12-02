@@ -1,4 +1,4 @@
-import { trackEvent } from "@/service/analytics";
+import { trackEvent } from "@/service/analytics/analytics";
 import {
   usePremiumModalStore,
   useSubscribePlanStore,
