@@ -37,11 +37,11 @@ export function addEvent(name: string, timestamp_micros: number): void {
       name,
       params: {
         session_id: Number(session_info.session_id),
-        session_number: String(session_info.session_number),
+        c_session_number: Number(session_info.session_number),
         engagement_time_msec: 100,
         app_version: chrome.runtime.getManifest().version,
-        days_since_install: String(
-          Math.floor((Date.now() - Number(installed_at)) / 86400000),
+        days_since_install: Math.floor(
+          (Date.now() - Number(installed_at)) / 86400000,
         ),
       },
       timestamp_micros,

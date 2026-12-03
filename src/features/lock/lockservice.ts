@@ -57,7 +57,7 @@ export async function handleSubmitPassword(password: string) {
 
       // Compare entered password with stored hash
       try {
-        const inputHash = await hashPassword(password, salt);
+        const inputHash = await hashPassword(password, String(salt));
         if (inputHash === hash) {
           await setSessionStatus(true); // mark session as unlocked
           setLockOverlay(false); // hide overlay

@@ -2,6 +2,7 @@ import { getChromeBookmarks } from "@/features/bookmarks/bookmarkService";
 import { X, Download, ChevronRight, Activity } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { trackEvent } from "@/service/analytics/analytics";
 
 export default function ImportBookmarksDialog() {
   const [importOpen, setImportOpen] = useState(false);
@@ -40,7 +41,9 @@ export default function ImportBookmarksDialog() {
 
             <div className="ds-login-card relative">
               <button
-                onClick={() => setImportOpen(false)}
+                onClick={() => {
+                  (trackEvent("close_chrome_bookmarks"), setImportOpen(false));
+                }}
                 className="absolute top-6 cursor-pointer right-6 p-2 text-zinc-500 hover:text-white hover:bg-white/5 rounded-full transition-colors"
                 aria-label={chrome.i18n.getMessage("app_import_chrome_later")}
               >
@@ -99,6 +102,7 @@ export default function ImportBookmarksDialog() {
               <button
                 onClick={() => {
                   getChromeBookmarks();
+                  trackEvent("get_chrome_bookmarks");
                   setImportOpen(false);
                 }}
                 className="btn btn--primary mt-4"
@@ -111,7 +115,9 @@ export default function ImportBookmarksDialog() {
               </button>
 
               <p
-                onClick={() => setImportOpen(false)}
+                onClick={() => {
+                  (trackEvent("close_chrome_bookmarks"), setImportOpen(false));
+                }}
                 className="ds-text-tertiary text-center cursor-pointer hover:text-white transition-colors mt-2"
               >
                 {chrome.i18n.getMessage("app_import_chrome_later")}

@@ -114,7 +114,7 @@ async function triggerUpload() {
 
   try {
     const result = await chrome.storage.local.get(["bookmarks"]);
-    const bookmarks = result.bookmarks || [];
+    const bookmarks = (result.bookmarks as Bookmark[]) || [];
 
     // Safety check: ensure we aren't re-uploading identical state
     const currentHash = await Utils.hashBookmarks(bookmarks);
@@ -159,7 +159,7 @@ async function performStartupSync() {
 
     // 1. Gather local, remote, and deletion data
     const localResult = await chrome.storage.local.get(["bookmarks"]);
-    const localBookmarks = localResult.bookmarks || [];
+    const localBookmarks = (localResult.bookmarks as Bookmark[]) || [];
     const remoteData = await API.fetchRemoteBookmarks(currentUserId);
     const deletedIds = await TombstoneService.getPendingDeletions();
 
@@ -317,7 +317,10 @@ export async function resolveConflict(choice: "local" | "server" | "merge") {
   const result = await chrome.storage.local.get(["bookmarkConflict"]);
   if (!result.bookmarkConflict) return;
 
-  const { local, server } = result.bookmarkConflict;
+  const { local, server } = result.bookmarkConflict as {
+    local: Bookmark[];
+    server: Bookmark[];
+  };
   let resolved: Bookmark[];
 
   if (choice === "local") resolved = local;

@@ -6,6 +6,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "preact/hooks";
 import { Lock, ShieldCheck, AlertCircle } from "lucide-react";
+import { trackEvent } from "@/service/analytics/analytics";
 
 /**
  * LockOverlay Component
@@ -51,6 +52,7 @@ export default function LockOverlay() {
     try {
       await handleSubmitPassword(password);
       setError("");
+      trackEvent("submit_password");
     } catch (err) {
       setError(String(err));
     }

@@ -118,10 +118,10 @@ export interface eventTypes {
   name: string;
   params: {
     session_id: number;
-    session_number: string;
+    c_session_number: number;
     engagement_time_msec: number;
     app_version: string;
-    days_since_install: string;
+    days_since_install: number;
   };
   timestamp_micros: number;
 }

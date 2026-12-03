@@ -115,7 +115,7 @@ export default function SettingsPage() {
               ) : (
                 <GetProButton
                   onClick={() => {
-                    (trackEvent("open_premium_modal_from_settings"),
+                    (trackEvent("settings_show_modal"),
                       setPremiumModalOpen(true));
                   }}
                 />

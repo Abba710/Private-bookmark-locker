@@ -10,7 +10,7 @@ export const TombstoneService = {
    */
   async trackDeletion(id: string) {
     const data = await chrome.storage.local.get(STORAGE_KEY);
-    const deletedIds: string[] = data[STORAGE_KEY] || [];
+    const deletedIds: string[] = (data[STORAGE_KEY] as string[]) || [];
 
     if (!deletedIds.includes(id)) {
       deletedIds.push(id);
@@ -24,7 +24,7 @@ export const TombstoneService = {
    */
   async getPendingDeletions(): Promise<string[]> {
     const data = await chrome.storage.local.get(STORAGE_KEY);
-    return data[STORAGE_KEY] || [];
+    return (data[STORAGE_KEY] as string[]) || [];
   },
 
   /**

@@ -5,8 +5,10 @@ export default function usePartnerId() {
 
   useEffect(() => {
     chrome.storage.local.get("partner-id", (result) => {
-      if (result["partner-id"]) {
-        setPartnerId(result["partner-id"]);
+      const data = result as { "partner-id"?: string };
+
+      if (data["partner-id"]) {
+        setPartnerId(data["partner-id"]);
       }
     });
   }, []);

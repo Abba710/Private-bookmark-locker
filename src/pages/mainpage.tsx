@@ -14,6 +14,7 @@ import { TombstoneService } from "@/service/sync/tombstone";
 import deleteBookmarks from "@/util/deleteBookmarks";
 import { BookmarkSearch } from "@/components/bookmarks/bookmarksearch";
 import Affiliate from "@/components/affiliate";
+import { checkInstalled } from "@/util/checkInstallEvent";
 
 // Import Stores directly for App-level logic (Performance optimization)
 import {
@@ -115,6 +116,7 @@ function MainPage() {
   useEffect(() => {
     const init = async () => {
       await setSessionInfo();
+      await checkInstalled();
       trackEvent("app_open");
     };
 

@@ -80,6 +80,9 @@ export default function UpgradeToProModal({
     try {
       await upgrade();
       const currentStatus = useSubscribePlanStore.getState().isPro;
+      if (currentStatus) {
+        trackEvent("purchased");
+      }
       return currentStatus;
     } catch (e) {
       console.error("Error checking subscription:", e);
@@ -227,7 +230,7 @@ export default function UpgradeToProModal({
                   <BuyButton
                     className="btn btn--primary"
                     onBuyClick={() => {
-                      (trackEvent("close_premium_modal"), handleBuySuccess);
+                      (trackEvent("checkout_started"), handleBuySuccess);
                     }}
                     logIn={logIn}
                     checkSubscription={handleCheckAndUpgrade}

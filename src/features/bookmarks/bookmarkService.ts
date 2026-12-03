@@ -37,7 +37,7 @@ export function saveCurrentPage() {
       });
     }
   });
-  trackEvent("save_bookmark");
+  trackEvent("action_save_bookmark");
 }
 
 export function loadBookmarks(): Promise<Bookmark[]> {
@@ -89,7 +89,7 @@ export async function deleteBookmarks(bookmarks: Bookmark[], id?: string) {
   chrome.storage.local.set({ bookmarks: updated }, () => {
     useBookmarkStore.getState().setBookmarks(updated);
   });
-  trackEvent("remove_bookmark");
+  trackEvent("action_remove_bookmark");
 }
 
 function updateTitleById(
@@ -122,7 +122,7 @@ export function editBookmarkTitle(
     useBookmarkStore.getState().setBookmarks(updated);
   });
 
-  trackEvent("rename_bookmark");
+  trackEvent("action_rename_bookmark");
 }
 
 function createFolder(title: string, children: Bookmark[] = []): Bookmark {
@@ -153,7 +153,7 @@ export function createBookmarkFolder() {
   if (folderName === null) return;
 
   addFolderToBookmarks(createFolder(folderName || ""));
-  trackEvent("create_folder");
+  trackEvent("action_create_folder");
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
@@ -163,7 +163,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       usePremiumModalStore.getState().setPremiumModalOpen;
     if (!isPro) {
       openPremiumModal(true);
-      trackEvent("open_pro_modal_from_panick");
+      trackEvent("panick_show_modal");
       sendResponse({ reply: isPro });
     }
   }
@@ -176,7 +176,7 @@ chrome.runtime.onMessage.addListener((message) => {
 });
 
 export function getChromeBookmarks() {
-  trackEvent("collect_chrome_bookmarks");
+  trackEvent("action_collect_bookmarks");
   const bookmarks = useBookmarkStore.getState().bookmarks;
   chrome.runtime.sendMessage({ action: "collect_bookmarks" }, (response) => {
     if (response?.data) {
@@ -191,7 +191,7 @@ export function getChromeBookmarks() {
 }
 
 export function saveAllOpenTabs() {
-  trackEvent("save_session");
+  trackEvent("action_save_session");
   const now = new Date();
   const day = String(now.getDate()).padStart(2, "0");
   const month = String(now.getMonth() + 1).padStart(2, "0");
