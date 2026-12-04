@@ -7,6 +7,7 @@ import usePartnerId from "@/hooks/usePartnerId";
 interface BuyButtonProps {
   className?: string;
   children?: React.ReactNode;
+  promocode?: string;
   onBuyClick?: () => void;
   logIn: () => Promise<void> | void;
   checkSubscription: () => Promise<boolean>;
@@ -15,6 +16,7 @@ interface BuyButtonProps {
 export function BuyButton({
   className,
   children,
+  promocode,
   onBuyClick,
   logIn,
   checkSubscription,
@@ -128,6 +130,7 @@ export function BuyButton({
       url.searchParams.set("checkout[custom][user_id]", userId);
       url.searchParams.set("checkout[passthrough]", userId);
       if (userEmail) url.searchParams.set("checkout[email]", userEmail);
+      if (promocode) url.searchParams.set("checkout[discount_code]", promocode);
       url.searchParams.set("aff", partnerId);
       const finalUrl = url.toString();
 

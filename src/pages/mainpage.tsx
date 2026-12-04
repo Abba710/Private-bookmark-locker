@@ -15,6 +15,7 @@ import deleteBookmarks from "@/util/deleteBookmarks";
 import { BookmarkSearch } from "@/components/bookmarks/bookmarksearch";
 import Affiliate from "@/components/affiliate";
 import { checkInstalled } from "@/util/checkInstallEvent";
+import PromoModalUi from "@/components/promotion/promotion-modal";
 
 // Import Stores directly for App-level logic (Performance optimization)
 import {
@@ -153,6 +154,12 @@ function MainPage() {
       <UpgradeToProModal
         upgrade={refreshSubscription} // Trigger re-check after payment
         logIn={auth.signInWithGoogle}
+      />
+      <PromoModalUi
+        isPro={isPro}
+        onClaim={() => {
+          setPremiumModalOpen(true);
+        }}
       />
 
       <DeleteAllBookmarksModal

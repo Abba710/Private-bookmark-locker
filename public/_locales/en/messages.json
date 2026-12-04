@@ -845,5 +845,17 @@
   },
   "app_sub_explore_btn": {
     "message": "Explore"
-  }
+  },
+  "app_promo_subtitle": { "message": "Limited time offer" },
+  "app_promo_ends_in": { "message": "Ends in" },
+  "app_promo_cta": { "message": "Get the discount" },
+  "app_promo_copy": { "message": "Copy" },
+  "app_promo_copied": { "message": "Copied" },
+  "app_promo_dismiss": { "message": "Maybe later" },
+  "app_promo_days": { "message": "days" },
+  "app_promo_hours": { "message": "hours" },
+  "app_promo_minutes": { "message": "min" },
+  "app_promo_seconds": { "message": "sec" },
+  "app_premium_promo_auto": { "message": "Applied automatically at checkout" },
+  "app_premium_promo_auto": { "message": "limited offer" }
 }

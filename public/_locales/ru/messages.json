@@ -845,5 +845,19 @@
   },
   "app_sub_explore_btn": {
     "message": "Обзор"
+  },
+  {
+    "app_promo_subtitle": { "message": "Ограниченное по времени предложение" },
+    "app_promo_ends_in": { "message": "До окончания" },
+    "app_promo_cta": { "message": "Получить скидку" },
+    "app_promo_copy": { "message": "Копировать" },
+    "app_promo_copied": { "message": "Скопировано" },
+    "app_promo_dismiss": { "message": "Может быть, позже" },
+    "app_promo_days": { "message": "дн." },
+    "app_promo_hours": { "message": "ч" },
+    "app_promo_minutes": { "message": "мин" },
+    "app_promo_seconds": { "message": "сек" },
+    "app_premium_promo_auto_1": { "message": "Применяется автоматически при оформлении заказа" },
+    "app_premium_promo_auto_2": { "message": "Ограниченное предложение" }
   }
 }

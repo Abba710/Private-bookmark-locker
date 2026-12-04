@@ -14,6 +14,7 @@ import type {
   useFloatWidgetStoreProps,
   useUserStoreProps,
   useAnalyticsEventsStoreProps,
+  usePromotionEventsStoreProps,
 } from "@/types/types";
 import { supabase } from "@/service/supabase";
 import { chromeJSONStorage } from "@/lib/chrome-storage";
@@ -170,6 +171,16 @@ export const useAnalyticsEventsStore = create<useAnalyticsEventsStoreProps>()(
         })),
     }),
     { name: ANALYTICS_STORE_KEY, storage: chromeJSONStorage },
+  ),
+);
+
+export const usePromotionEventStore = create<usePromotionEventsStoreProps>()(
+  persist(
+    (set) => ({
+      promoEvent: null,
+      setPromoEvent: (promoEvent) => set({ promoEvent }),
+    }),
+    { name: "event-store" },
   ),
 );
 

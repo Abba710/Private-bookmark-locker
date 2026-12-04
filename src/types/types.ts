@@ -130,3 +130,16 @@ export interface useAnalyticsEventsStoreProps {
   setEvents: (event: eventTypes) => void;
   clearEvents: (count: number) => void;
 }
+
+export type promoEventTypes = {
+  event_id: string;
+  event_name: string;
+  promocode: string;
+  discount: number;
+  expires_at: Date;
+};
+
+export interface usePromotionEventsStoreProps {
+  promoEvent: promoEventTypes | null;
+  setPromoEvent: (promoEvent: promoEventTypes) => void;
+}

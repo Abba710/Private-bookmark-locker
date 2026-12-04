@@ -741,5 +741,19 @@
   },
   "app_sub_explore_btn": {
     "message": "Entdecken"
-  }
+  },
+  "app_promo_subtitle": { "message": "Zeitlich begrenztes Angebot" },
+  "app_promo_ends_in": { "message": "Endet in" },
+  "app_promo_cta": { "message": "Rabatt sichern" },
+  "app_promo_copy": { "message": "Kopieren" },
+  "app_promo_copied": { "message": "Kopiert" },
+  "app_promo_dismiss": { "message": "Vielleicht später" },
+  "app_promo_days": { "message": "Tage" },
+  "app_promo_hours": { "message": "Stunden" },
+  "app_promo_minutes": { "message": "Min." },
+  "app_promo_seconds": { "message": "Sek." },
+  "app_premium_promo_auto_1": {
+    "message": "Wird beim Bezahlen automatisch angewendet"
+  },
+  "app_premium_promo_auto_2": { "message": "Begrenztes Angebot" }
 }
