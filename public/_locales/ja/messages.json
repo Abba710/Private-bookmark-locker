@@ -823,18 +823,17 @@
   "app_sub_explore_btn": {
     "message": "探索"
   },
-  {
-    "app_promo_subtitle": { "message": "期間限定オファー" },
-    "app_promo_ends_in": { "message": "終了まで" },
-    "app_promo_cta": { "message": "割引を受け取る" },
-    "app_promo_copy": { "message": "コピー" },
-    "app_promo_copied": { "message": "コピーしました" },
-    "app_promo_dismiss": { "message": "また今度" },
-    "app_promo_days": { "message": "日" },
-    "app_promo_hours": { "message": "時間" },
-    "app_promo_minutes": { "message": "分" },
-    "app_promo_seconds": { "message": "秒" },
-    "app_premium_promo_auto_1": { "message": "購入手続き時に自動適用" },
-    "app_premium_promo_auto_2": { "message": "限定オファー" }
-  }
+
+  "app_promo_subtitle": { "message": "期間限定オファー" },
+  "app_promo_ends_in": { "message": "終了まで" },
+  "app_promo_cta": { "message": "割引を受け取る" },
+  "app_promo_copy": { "message": "コピー" },
+  "app_promo_copied": { "message": "コピーしました" },
+  "app_promo_dismiss": { "message": "また今度" },
+  "app_promo_days": { "message": "日" },
+  "app_promo_hours": { "message": "時間" },
+  "app_promo_minutes": { "message": "分" },
+  "app_promo_seconds": { "message": "秒" },
+  "app_premium_promo_auto_1": { "message": "購入手続き時に自動適用" },
+  "app_premium_promo_auto_2": { "message": "限定オファー" }
 }

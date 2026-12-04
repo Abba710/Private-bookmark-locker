@@ -846,18 +846,17 @@
   "app_sub_explore_btn": {
     "message": "探索"
   },
-  {
-    "app_promo_subtitle": { "message": "限时优惠" },
-    "app_promo_ends_in": { "message": "距结束" },
-    "app_promo_cta": { "message": "获取折扣" },
-    "app_promo_copy": { "message": "复制" },
-    "app_promo_copied": { "message": "已复制" },
-    "app_promo_dismiss": { "message": "稍后再说" },
-    "app_promo_days": { "message": "天" },
-    "app_promo_hours": { "message": "小时" },
-    "app_promo_minutes": { "message": "分钟" },
-    "app_promo_seconds": { "message": "秒" },
-    "app_premium_promo_auto_1": { "message": "结账时自动应用" },
-    "app_premium_promo_auto_2": { "message": "限定优惠" }
-  }
+
+  "app_promo_subtitle": { "message": "限时优惠" },
+  "app_promo_ends_in": { "message": "距结束" },
+  "app_promo_cta": { "message": "获取折扣" },
+  "app_promo_copy": { "message": "复制" },
+  "app_promo_copied": { "message": "已复制" },
+  "app_promo_dismiss": { "message": "稍后再说" },
+  "app_promo_days": { "message": "天" },
+  "app_promo_hours": { "message": "小时" },
+  "app_promo_minutes": { "message": "分钟" },
+  "app_promo_seconds": { "message": "秒" },
+  "app_premium_promo_auto_1": { "message": "结账时自动应用" },
+  "app_premium_promo_auto_2": { "message": "限定优惠" }
 }

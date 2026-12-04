@@ -55,21 +55,21 @@ const SLIDES: Slide[] = [
     title: chrome.i18n.getMessage("app_slides_step1_title"),
     icon: Pin,
     content: chrome.i18n.getMessage("app_slides_step1_content"),
-    video: "https://media.abbablog.me/locker/pin.mp4",
+    video: "https://media.hexe.one/locker/pin.mp4",
     color: "text-emerald-400",
   },
   {
     title: chrome.i18n.getMessage("app_slides_step2_title"),
     icon: HatGlasses,
     content: chrome.i18n.getMessage("app_slides_step2_content"),
-    video: "https://media.abbablog.me/locker/allowIncognito.mp4",
+    video: "https://media.hexe.one/locker/allowIncognito.mp4",
     color: "text-violet-400",
   },
   {
     title: chrome.i18n.getMessage("app_slides_step3_title"),
     icon: Keyboard,
     content: chrome.i18n.getMessage("app_slides_step3_content"),
-    video: "https://media.abbablog.me/locker/shortcut.mp4",
+    video: "https://media.hexe.one/locker/shortcut.mp4",
     color: "text-sky-400",
   },
   {
@@ -89,7 +89,7 @@ const FEATURES: Features[] = [
       "app_features_save_bookmarks_description",
     ),
     icon: Save,
-    video: "https://media.abbablog.me/locker/savebookmark.mp4",
+    video: "https://media.hexe.one/locker/savebookmark.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_create_folders_title"),
@@ -98,7 +98,7 @@ const FEATURES: Features[] = [
       "app_features_create_folders_description",
     ),
     icon: FolderPlus,
-    video: "https://media.abbablog.me/locker/folders.mp4",
+    video: "https://media.hexe.one/locker/folders.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_incognito_mode_title"),
@@ -107,14 +107,14 @@ const FEATURES: Features[] = [
       "app_features_incognito_mode_description",
     ),
     icon: EyeOff,
-    video: "https://media.abbablog.me/locker/incognitoShowcase.mp4",
+    video: "https://media.hexe.one/locker/incognitoShowcase.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_search_title"),
     color: "hover:text-sky-400",
     description: chrome.i18n.getMessage("app_features_search_description"),
     icon: Search,
-    video: "https://media.abbablog.me/locker/search.mp4",
+    video: "https://media.hexe.one/locker/search.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_fullscreen_mode_title"),
@@ -123,14 +123,14 @@ const FEATURES: Features[] = [
       "app_features_fullscreen_mode_description",
     ),
     icon: Monitor,
-    video: "https://media.abbablog.me/locker/fullscrn.mp4",
+    video: "https://media.hexe.one/locker/fullscrn.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_customize_title"),
     color: "hover:text-pink-400",
     description: chrome.i18n.getMessage("app_features_customize_description"),
     icon: Palette,
-    video: "https://media.abbablog.me/locker/customize.mp4",
+    video: "https://media.hexe.one/locker/customize.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_import_export_title"),
@@ -139,7 +139,7 @@ const FEATURES: Features[] = [
       "app_features_import_export_description",
     ),
     icon: ArrowLeftRight,
-    video: "https://media.abbablog.me/locker/importexport.mp4",
+    video: "https://media.hexe.one/locker/importexport.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_import_from_browser_title"),
@@ -148,7 +148,7 @@ const FEATURES: Features[] = [
       "app_features_import_from_browser_description",
     ),
     icon: Download,
-    video: "https://media.abbablog.me/locker/importfrombrowser.mp4",
+    video: "https://media.hexe.one/locker/importfrombrowser.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_session_manager_title"),
@@ -157,7 +157,7 @@ const FEATURES: Features[] = [
       "app_features_session_manager_description",
     ),
     icon: Layers,
-    video: "https://media.abbablog.me/locker/sessionmanager.mp4",
+    video: "https://media.hexe.one/locker/sessionmanager.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_qr_generator_title"),
@@ -166,21 +166,21 @@ const FEATURES: Features[] = [
       "app_features_qr_generator_description",
     ),
     icon: QrCode,
-    video: "https://media.abbablog.me/locker/qr.mp4",
+    video: "https://media.hexe.one/locker/qr.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_save_as_pdf_title"),
     color: "hover:text-red-400",
     description: chrome.i18n.getMessage("app_features_save_as_pdf_description"),
     icon: FileText,
-    video: "https://media.abbablog.me/locker/pdf.mp4",
+    video: "https://media.hexe.one/locker/pdf.mp4",
   },
   {
     title: chrome.i18n.getMessage("app_features_ai_summary_title"),
     color: "hover:text-fuchsia-400",
     description: chrome.i18n.getMessage("app_features_ai_summary_description"),
     icon: Sparkles,
-    video: "https://media.abbablog.me/locker/aisummary.mp4",
+    video: "https://media.hexe.one/locker/aisummary.mp4",
   },
 ];
 
