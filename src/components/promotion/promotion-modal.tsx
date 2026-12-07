@@ -11,6 +11,7 @@ import {
   Leaf,
 } from "lucide-react";
 import { usePromotionEvent } from "@/hooks/usePromotionEvent";
+import { trackEvent } from "@/service/analytics/analytics";
 
 export type Season = "winter" | "spring" | "summer" | "autumn";
 
@@ -391,14 +392,18 @@ export default function PromoModalUi({
                     className="flex w-full flex-col gap-2"
                   >
                     <button
-                      onClick={handleClaim}
+                      onClick={() => {
+                        (handleClaim(), trackEvent("promo_cta_click"));
+                      }}
                       className={`w-full px-4 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r cursor-pointer transition-all duration-200 hover:brightness-110 active:scale-[0.98] ${t.button} ${t.buttonShadow}`}
                     >
                       {chrome.i18n.getMessage("app_promo_cta")}
                     </button>
 
                     <button
-                      onClick={onClose}
+                      onClick={() => {
+                        (onClose(), trackEvent("promo_close"));
+                      }}
                       className="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-medium text-zinc-400 cursor-pointer transition-all duration-200 hover:border-white/20 hover:bg-white/10 hover:text-white active:scale-[0.98]"
                     >
                       <X

@@ -41,7 +41,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   } else if (details.reason === "update") {
     await chrome.storage.local.set({ showUpdateNotification: true });
     const { installed_at } = await chrome.storage.local.get("installed_at");
-    if (installed_at === false) {
+    if (!installed_at) {
       await chrome.storage.local.set({ installed_at: Date.now() });
     }
   }
@@ -49,7 +49,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   await chrome.sidePanel.setPanelBehavior({
     openPanelOnActionClick: true,
   });
-
   console.log("Extension installed");
 });
 

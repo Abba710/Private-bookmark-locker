@@ -2,11 +2,11 @@ import { useLockOverlayStore } from "@/storage/statelibrary";
 import {
   getLockStatus,
   handleSubmitPassword,
+  dontNeedLock,
 } from "@/features/lock/lockservice";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "preact/hooks";
 import { Lock, ShieldCheck, AlertCircle } from "lucide-react";
-import { trackEvent } from "@/service/analytics/analytics";
 
 /**
  * LockOverlay Component
@@ -52,7 +52,6 @@ export default function LockOverlay() {
     try {
       await handleSubmitPassword(password);
       setError("");
-      trackEvent("submit_password");
     } catch (err) {
       setError(String(err));
     }
@@ -136,7 +135,7 @@ export default function LockOverlay() {
 
             <div
               className={`w-full flex items-center gap-2 overflow-hidden transition-all duration-300 ${
-                error ? "h-6 opacity-100 mt-3" : "h-0 opacity-0"
+                error ? "h-6 opacity-100" : "h-0 opacity-0"
               }`}
             >
               <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
@@ -144,10 +143,21 @@ export default function LockOverlay() {
                 {error}
               </p>
             </div>
-
-            <button onClick={submitPassword} className="btn btn--primary">
-              {t.button}
-            </button>
+            <div className="gap-2 flex-col flex">
+              <button onClick={submitPassword} className="btn btn--primary">
+                {t.button}
+              </button>
+              {mode === "setup" && (
+                <button
+                  onClick={() => {
+                    dontNeedLock();
+                  }}
+                  className="btn btn--subtle"
+                >
+                  Мне не нужен пароль
+                </button>
+              )}
+            </div>
 
             {mode === "setup" && (
               <p className="ds-text-tertiary px-2">

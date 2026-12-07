@@ -3,8 +3,8 @@ import {
   createBookmarkFolder,
   saveCurrentPage,
 } from "@/features/bookmarks/bookmarkService";
-import { setSessionStatus } from "@/features/lock/lockservice";
-import { useSwitchStore, useLockOverlayStore } from "@/storage/statelibrary";
+import { lockSession } from "@/features/lock/lockservice";
+import { useSwitchStore } from "@/storage/statelibrary";
 import { SyncStatus } from "@/components/syncStatus";
 import { trackEvent } from "@/service/analytics/analytics";
 
@@ -21,7 +21,6 @@ function ControlPanel({
 }: ControlPanelProps) {
   const setSwitch = useSwitchStore((state) => state.setSwitch);
   const isIncognitoView = useSwitchStore((state) => state.Switch);
-  const setIsLocked = useLockOverlayStore((state) => state.setIsLocked);
 
   function handleCreateFolder() {
     if (!canCreateFolder) {
@@ -95,9 +94,8 @@ function ControlPanel({
         )}
         <button
           className="btn-icon btn-icon--outline ds-lock-btn"
-          onClick={() => {
-            setSessionStatus(false);
-            setIsLocked(true);
+          onClick={async () => {
+            await lockSession();
           }}
           title="Lock Session"
         >

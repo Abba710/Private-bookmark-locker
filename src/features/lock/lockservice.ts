@@ -1,12 +1,13 @@
 import { useLockOverlayStore } from "@/storage/statelibrary";
 
 const SESSION_UNLOCKED_KEY = "SESSION_UNLOCKED_KEY";
+const DONT_NEED_PASS_KEY = "dontNeedPass";
 
 // Direct access to store setters outside of components
 const setLockOverlay = (value: boolean) =>
   useLockOverlayStore.getState().setIsLocked(value);
 
-const setMode = (mode: "unlock" | "setup") =>
+const setMode = (mode: "unlock" | "setup" | "nolock") =>
   useLockOverlayStore.getState().setMode(mode);
 
 // Generate a random salt
@@ -74,13 +75,18 @@ export async function handleSubmitPassword(password: string) {
 
 // Check if password exists in storage (used to decide lock mode)
 export async function getLockStatus() {
-  return new Promise<void>((resolve) => {
-    chrome.storage.local.get(["salt", "hash"], (result) => {
-      const passwordSet = result.salt && result.hash;
-      setMode(passwordSet ? "unlock" : "setup");
-      resolve();
-    });
-  });
+  const stored = await chrome.storage.local.get([
+    "salt",
+    "hash",
+    DONT_NEED_PASS_KEY,
+  ]);
+
+  if (stored[DONT_NEED_PASS_KEY] === true) {
+    setMode("nolock");
+    return;
+  }
+
+  setMode(stored.salt && stored.hash ? "unlock" : "setup");
 }
 
 // Read session key from chrome.storage.session
@@ -99,22 +105,40 @@ export async function setSessionStatus(status: boolean) {
 
 // Determine if the overlay should be shown at app startup
 export async function getInitialLockState(): Promise<boolean> {
-  const unlocked = await getSessionKey(); // check if session is already unlocked
-  if (unlocked) return false; // no lock if session is still active
+  const stored = await chrome.storage.local.get([
+    "salt",
+    "hash",
+    DONT_NEED_PASS_KEY,
+  ]);
 
-  return new Promise((resolve) => {
-    chrome.storage.local.get(["salt", "hash"], (result) => {
-      const passwordSet = result.salt && result.hash;
+  if (stored[DONT_NEED_PASS_KEY] === true) {
+    setMode("nolock");
+    return false;
+  }
 
-      if (!passwordSet) {
-        // password not set yet → show overlay to create it
-        setMode("setup");
-        resolve(true);
-      } else {
-        // password exists but session is locked → ask for unlock
-        setMode("unlock");
-        resolve(true);
-      }
-    });
-  });
+  const unlocked = await getSessionKey();
+  if (unlocked) return false;
+
+  const passwordSet = Boolean(stored.salt && stored.hash);
+  setMode(passwordSet ? "unlock" : "setup");
+  return true;
+}
+
+export async function dontNeedLock() {
+  useLockOverlayStore.getState().setMode("nolock");
+  useLockOverlayStore.getState().setIsLocked(false);
+  await chrome.storage.local.set({ [DONT_NEED_PASS_KEY]: true });
+}
+
+export async function lockSession() {
+  const stored = await chrome.storage.local.get([DONT_NEED_PASS_KEY]);
+  await setSessionStatus(false);
+  if (stored[DONT_NEED_PASS_KEY]) {
+    await chrome.storage.local.remove(DONT_NEED_PASS_KEY);
+    setMode("setup");
+    setLockOverlay(true);
+  }
+  setMode("unlock");
+  setLockOverlay(true);
+  return;
 }

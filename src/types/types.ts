@@ -32,9 +32,9 @@ export type DraggableItemProps = {
 
 export interface LockOverlayStore {
   isLocked: boolean;
-  mode: "unlock" | "setup";
+  mode: "unlock" | "setup" | "nolock";
   setIsLocked: (locked: boolean) => void;
-  setMode: (mode: "unlock" | "setup") => void;
+  setMode: (mode: "unlock" | "setup" | "nolock") => void;
 }
 
 export interface FeedbackStore {
