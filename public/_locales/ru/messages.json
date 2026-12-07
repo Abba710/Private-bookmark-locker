@@ -859,5 +859,8 @@
   "app_premium_promo_auto_1": {
     "message": "Применяется автоматически при оформлении заказа"
   },
-  "app_premium_promo_auto_2": { "message": "Ограниченное предложение" }
+  "app_premium_promo_auto_2": { "message": "Ограниченное предложение" },
+  "app_lock_no_lock": {
+    "message": "Мне не нужен пароль"
+  }
 }

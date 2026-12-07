@@ -154,7 +154,7 @@ export default function LockOverlay() {
                   }}
                   className="btn btn--subtle"
                 >
-                  Мне не нужен пароль
+                  {chrome.i18n.getMessage("app_lock_no_lock")}
                 </button>
               )}
             </div>

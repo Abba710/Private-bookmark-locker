@@ -858,5 +858,8 @@
   "app_promo_minutes": { "message": "分钟" },
   "app_promo_seconds": { "message": "秒" },
   "app_premium_promo_auto_1": { "message": "结账时自动应用" },
-  "app_premium_promo_auto_2": { "message": "限定优惠" }
+  "app_premium_promo_auto_2": { "message": "限定优惠" },
+  "app_lock_no_lock": {
+    "message": "我不需要密码"
+  }
 }

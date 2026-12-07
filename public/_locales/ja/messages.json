@@ -835,5 +835,8 @@
   "app_promo_minutes": { "message": "分" },
   "app_promo_seconds": { "message": "秒" },
   "app_premium_promo_auto_1": { "message": "購入手続き時に自動適用" },
-  "app_premium_promo_auto_2": { "message": "限定オファー" }
+  "app_premium_promo_auto_2": { "message": "限定オファー" },
+  "app_lock_no_lock": {
+    "message": "パスワードは必要ありません"
+  }
 }

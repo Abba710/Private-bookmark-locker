@@ -857,5 +857,6 @@
   "app_promo_minutes": { "message": "min" },
   "app_promo_seconds": { "message": "sec" },
   "app_premium_promo_auto": { "message": "Applied automatically at checkout" },
-  "app_premium_promo_auto": { "message": "limited offer" }
+  "app_premium_promo_auto": { "message": "limited offer" },
+  "app_lock_no_lock": { "message": "I dont need password" }
 }

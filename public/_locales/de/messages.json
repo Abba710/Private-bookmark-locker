@@ -755,5 +755,8 @@
   "app_premium_promo_auto_1": {
     "message": "Wird beim Bezahlen automatisch angewendet"
   },
-  "app_premium_promo_auto_2": { "message": "Begrenztes Angebot" }
+  "app_premium_promo_auto_2": { "message": "Begrenztes Angebot" },
+  "app_lock_no_lock": {
+    "message": "Ich benötige kein Passwort"
+  }
 }
