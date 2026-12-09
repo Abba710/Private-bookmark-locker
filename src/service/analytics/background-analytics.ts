@@ -4,7 +4,7 @@ import {
   useSubscribePlanStore,
   useAnalyticsEventsStore,
 } from "@/storage/statelibrary";
-import type { eventTypes, payloadTypes } from "@/types/types";
+import type { EventTypes, payloadTypes } from "@/types/types";
 import { getSessionInfo } from "@/util/get-session-number";
 
 const IS_DEV = import.meta.env.DEV;
@@ -13,7 +13,7 @@ const API_SECRET = import.meta.env.VITE_GA_API_SECRET_KEY;
 const GA_ENDPOINT = `https://www.google-analytics.com/${
   IS_DEV ? "debug/" : ""
 }mp/collect?measurement_id=${MEASUREMENT_ID}&api_secret=${API_SECRET}`;
-
+import { getCampaignEvent } from "@/util/campaignEvent";
 let isFlushing = false;
 
 type AnalyticsStore = typeof useAnalyticsEventsStore;
@@ -33,7 +33,7 @@ export function addEvent(name: string, timestamp_micros: number): void {
     const session_info = await getSessionInfo();
     const { installed_at } = await chrome.storage.local.get("installed_at");
 
-    const event: eventTypes = {
+    const event: EventTypes = {
       name,
       params: {
         session_id: Number(session_info.session_id),
@@ -61,7 +61,7 @@ export function addEvent(name: string, timestamp_micros: number): void {
   })();
 }
 
-export async function buildAnalyticsBatch(events: eventTypes[]) {
+export async function buildAnalyticsBatch(events: EventTypes[]) {
   if (isFlushing) return;
 
   isFlushing = true;
@@ -73,7 +73,20 @@ export async function buildAnalyticsBatch(events: eventTypes[]) {
     const loggedin = Boolean(useUserStore.getState()?.user?.id ?? undefined);
 
     await ensureStoreHydrated(useSubscribePlanStore);
+    const { utm_source, utm_medium, utm_campaign } = await getCampaignEvent();
+
     const user_type = useSubscribePlanStore.getState().isPro ? "PRO" : "free";
+
+    const campaignEvent: EventTypes = {
+      name: "campaign_details",
+      params: {
+        source: utm_source,
+        medium: utm_medium,
+        ...(utm_campaign ? { campaign: utm_campaign } : {}),
+      },
+    };
+
+    events.unshift(campaignEvent);
 
     const payload = {
       client_id,

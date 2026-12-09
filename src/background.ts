@@ -5,6 +5,7 @@ import { addEvent } from "./service/analytics/background-analytics";
 const WELCOME_URL = import.meta.env.DEV
   ? "chrome-extension://mnfekpehiijgccmpgcmecpefpofeaogj/index.html/#/welcome"
   : "chrome-extension://fagjclghcmnfinjdkdnkejodfjgkpljd/index.html#/welcome";
+import { setCampaignEvent } from "./util/campaignEvent";
 
 chrome.runtime.onMessage.addListener((message, sendResonse) => {
   if (message.type === MESSAGE_TYPE) {
@@ -22,23 +23,32 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       showImportChromeBookmarks: true,
     });
 
-    chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
-      const url = tabs[0]?.url;
-      if (!url) return;
+    await chrome.tabs.query(
+      { active: true, currentWindow: true },
+      async (tabs) => {
+        const url = tabs[0]?.url;
+        if (!url) return;
 
-      try {
-        const partnerId = new URL(url).searchParams.get("aff");
+        try {
+          const searchParams = new URL(url).searchParams;
+          await setCampaignEvent(searchParams);
+          const partnerId = searchParams.get("aff");
 
-        if (partnerId) {
-          await chrome.storage.local.set({ "partner-id": partnerId });
+          if (partnerId) {
+            await chrome.storage.local.set({
+              "partner-id": partnerId,
+            });
+          }
+        } catch {
+          // Invalid URL
         }
-      } catch {
-        // Invalid URL
-      }
-    });
+      },
+    );
 
     chrome.tabs.create({ url: WELCOME_URL });
   } else if (details.reason === "update") {
+    await setCampaignEvent();
+
     await chrome.storage.local.set({ showUpdateNotification: true });
     const { installed_at } = await chrome.storage.local.get("installed_at");
     if (!installed_at) {

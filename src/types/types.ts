@@ -105,16 +105,12 @@ export interface useUserStoreProps {
 }
 
 // analytics
-export interface payloadTypes {
-  events: eventTypes[];
-  client_id: string;
-  user_properties: {
-    loggedin: { value: string };
-    user_type: { value: string };
-  };
+
+interface BaseEvents {
+  name: string;
 }
 
-export interface eventTypes {
+export interface StandartEvent extends BaseEvents {
   name: string;
   params: {
     session_id: number;
@@ -125,9 +121,30 @@ export interface eventTypes {
   };
   timestamp_micros: number;
 }
+
+interface campaignDetailsEvent extends BaseEvents {
+  name: "campaign_details";
+  params: {
+    source: string;
+    medium: string;
+    campaign?: string;
+  };
+}
+
+export type EventTypes = StandartEvent | campaignDetailsEvent;
+
+export interface payloadTypes {
+  events: EventTypes[];
+  client_id: string;
+  user_properties: {
+    loggedin: { value: string };
+    user_type: { value: string };
+  };
+}
+
 export interface useAnalyticsEventsStoreProps {
-  events: eventTypes[];
-  setEvents: (event: eventTypes) => void;
+  events: EventTypes[];
+  setEvents: (event: EventTypes) => void;
   clearEvents: (count: number) => void;
 }
 
