@@ -1719,6 +1719,30 @@ body,
   border-color: rgba(34, 197, 94, 0.2);
 }
 
+.ds-sync-badge--upsell {
+  background: var(--ds-yellow-sub);
+  color: var(--ds-yellow);
+  border-color: rgba(245, 158, 11, 0.2);
+  cursor: pointer;
+}
+.ds-sync-badge--upsell:hover {
+  background: var(--ds-yellow-sub-md, var(--ds-yellow-sub));
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.ds-sync-badge--upsell svg {
+  animation: ds-sync-upsell-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ds-sync-upsell-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
 /* ─── Refresh button ──────────────────────────────────────────────────────
    Just a .btn-icon.btn-icon--ghost under the hood — this only sets the
    icon size and the spinning/active tint.

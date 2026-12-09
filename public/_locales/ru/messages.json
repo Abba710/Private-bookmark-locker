@@ -284,6 +284,12 @@
   "app_premium_feature_sync": {
     "message": "Зашифрованная облачная синхронизация в реальном времени"
   },
+  "app_sync_upsell_title": {
+    "message": "Облачная синхронизация отключена. Доступна в PRO"
+  },
+  "app_sync_upsell_force_title": {
+    "message": "Включить облачную синхронизацию с PRO"
+  },
   "app_premium_feature_data": {
     "message": "Данные и инструменты"
   },

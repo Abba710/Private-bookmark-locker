@@ -272,6 +272,12 @@
   "app_premium_feature_sync": {
     "message": "Verschlüsselte Echtzeit-Cloud-Synchronisierung"
   },
+  "app_sync_upsell_title": {
+    "message": "Cloud-Sync ist deaktiviert. Verfügbar in PRO"
+  },
+  "app_sync_upsell_force_title": {
+    "message": "Cloud-Sync mit PRO aktivieren"
+  },
   "app_premium_feature_data": {
     "message": "Daten & Werkzeuge"
   },

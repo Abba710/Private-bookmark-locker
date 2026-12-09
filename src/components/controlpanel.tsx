@@ -7,6 +7,8 @@ import { lockSession } from "@/features/lock/lockservice";
 import { useSwitchStore } from "@/storage/statelibrary";
 import { SyncStatus } from "@/components/syncStatus";
 import { trackEvent } from "@/service/analytics/analytics";
+import { SyncUpsell } from "@/components/ui/sync-up-sell";
+import { handleCheckPremium } from "@/util/premiumCheck";
 
 interface ControlPanelProps {
   canCreateFolder: boolean;
@@ -87,9 +89,17 @@ function ControlPanel({
 
       {/* GROUP 3: SYNC + LOCK MANAGEMENT */}
       <div className="ds-control-panel-group ds-control-panel-group--push">
-        {isPro && (
+        {isPro ? (
           <div className="ds-sync-wrap">
             <SyncStatus />
+          </div>
+        ) : (
+          <div className="ds-sync-wrap">
+            <SyncUpsell
+              onClick={() => {
+                !handleCheckPremium("sync");
+              }}
+            />
           </div>
         )}
         <button

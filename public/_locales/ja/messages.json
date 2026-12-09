@@ -272,6 +272,12 @@
   "app_premium_feature_sync": {
     "message": "暗号化リアルタイムクラウド同期"
   },
+  "app_sync_upsell_title": {
+    "message": "クラウド同期はオフです。PROで利用できます"
+  },
+  "app_sync_upsell_force_title": {
+    "message": "PROでクラウド同期を有効にする"
+  },
   "app_premium_feature_data": {
     "message": "データ＆ツール"
   },

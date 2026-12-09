@@ -284,6 +284,12 @@
   "app_premium_feature_sync": {
     "message": "加密实时云同步"
   },
+  "app_sync_upsell_title": {
+    "message": "云同步未开启，PRO 版可用"
+  },
+  "app_sync_upsell_force_title": {
+    "message": "升级 PRO 以开启云同步"
+  },
   "app_premium_feature_data": {
     "message": "数据与工具"
   },

@@ -283,6 +283,12 @@
   "app_premium_feature_sync": {
     "message": "Encrypted Real-time Cloud Sync"
   },
+  "app_sync_upsell_title": {
+    "message": "Cloud sync is off. Available in PRO"
+  },
+  "app_sync_upsell_force_title": {
+    "message": "Enable cloud sync with PRO"
+  },
   "app_premium_feature_data": {
     "message": "Data & Tools"
   },
